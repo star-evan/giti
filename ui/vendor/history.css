@@ -1,0 +1,94 @@
+#toolbar .title { margin-right: 6px; font-weight: 600; }
+#targetLabel { max-width: 360px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#summary { white-space: nowrap; font-size: 12px; }
+#summary:empty { display: none; }
+.view-switch { display: flex; border: 1px solid var(--border); border-radius: 5px; padding: 2px; }
+.view-switch [aria-pressed="true"] { background: var(--vscode-button-secondaryBackground, rgba(128,128,128,.2)); }
+#calendar { flex: 1; min-height: 0; overflow: auto; padding: 24px; }
+.calendar-heading { font-weight: 600; margin-bottom: 24px; }
+.calendar-heading .dim { font-weight: normal; margin-left: 12px; }
+.calendar-year { margin-bottom: 24px; }
+.year-heading { display: flex; gap: 16px; align-items: baseline; margin-bottom: 12px; }
+.calendar-scroll { overflow-x: auto; padding-bottom: 8px; }
+.calendar-grid { display: grid; grid-template-columns: 36px auto; grid-template-rows: 20px auto; width: max-content; }
+.months, .days { display: grid; grid-template-columns: repeat(54, 13px); column-gap: 4px; }
+.months { grid-column: 2; grid-row: 1; align-items: start; color: var(--dim); font-size: 10px; line-height: 13px; }
+.months span { grid-row: 1; white-space: nowrap; }
+.weekdays { grid-column: 1; grid-row: 2; display: grid; grid-template-rows: repeat(7, 13px); row-gap: 4px; align-items: center; font-size: 10px; line-height: 13px; color: var(--dim); }
+.weekdays span:nth-child(1) { grid-row: 2; }
+.weekdays span:nth-child(2) { grid-row: 4; }
+.weekdays span:nth-child(3) { grid-row: 6; }
+.days { grid-column: 2; grid-row: 2; grid-template-rows: repeat(7, 13px); row-gap: 4px; }
+.day, .calendar-legend i { box-sizing: border-box; width: 13px; height: 13px; min-width: 0; padding: 0; border: 1px solid rgba(128,128,128,.18); border-radius: 3px; }
+.day { cursor: pointer; }
+.level-0 { background: var(--vscode-editor-inactiveSelectionBackground, rgba(128,128,128,.12)); }
+.level-1 { background: #9be9a8; }
+.level-2 { background: #40c463; }
+.level-3 { background: #30a14e; }
+.level-4 { background: #216e39; }
+body.vscode-dark .level-1 { background: #0e4429; }
+body.vscode-dark .level-2 { background: #006d32; }
+body.vscode-dark .level-3 { background: #26a641; }
+body.vscode-dark .level-4 { background: #39d353; }
+.day:hover, .day.selected, .day:focus-visible { outline: 2px solid var(--vscode-focusBorder, #4fa3ff); outline-offset: 1px; }
+.calendar-legend { display: flex; align-items: center; gap: 5px; color: var(--dim); font-size: 11px; }
+.calendar-legend span { margin: 0 4px; }
+.day-details { margin-top: 24px; border-top: 1px solid var(--border); }
+.day-details h3 { font-size: 13px; margin: 16px 0; }
+.day-commit { display: flex; align-items: center; gap: 14px; width: 100%; padding: 10px 8px; border: 0; border-bottom: 1px solid var(--border); color: inherit; background: transparent; text-align: left; cursor: pointer; }
+.day-commit:hover { background: var(--vscode-list-hoverBackground); }
+.commit-subject { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.add { color: var(--vscode-gitDecoration-addedResourceForeground, #3fb950); }
+.del { color: var(--vscode-gitDecoration-deletedResourceForeground, #f85149); }
+
+#chart { position: relative; display: flex; flex-direction: column; flex: 1; min-height: 0; }
+#chart { user-select: none; }
+#axis { cursor: grab; }
+#chart.dragging, #chart.dragging * { cursor: grabbing; }
+#timeRange { white-space: nowrap; font-size: 12px; }
+#lanes { flex: 1; min-height: 0; overflow-x: hidden; overflow-y: auto; }
+#plot { position: relative; }
+#plot svg { position: absolute; top: 0; left: 0; }
+#chart > .empty { position: absolute; inset: 0; }
+
+.who {
+  position: absolute;
+  left: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 190px;
+  height: 56px;
+  padding: 0 10px 0 16px;
+  overflow: hidden;
+}
+.who .av { width: 28px; height: 28px; margin: 0; font-size: 11px; vertical-align: 0; }
+.who .nm { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.who .ct { color: var(--dim); font-size: 11px; }
+
+.grid, .lane { stroke: var(--border); stroke-width: 1; }
+.bub { fill-opacity: 0.32; stroke-opacity: 0.75; stroke-width: 1; cursor: pointer; }
+.bub:hover { fill-opacity: 0.9; stroke-width: 2; }
+
+#axis { flex: none; height: 84px; border-top: 1px solid var(--border); }
+.tick { fill: var(--dim); font-size: 11px; }
+.bar-add { fill: var(--vscode-gitDecoration-addedResourceForeground, #3fb950); }
+.bar-del { fill: var(--vscode-gitDecoration-deletedResourceForeground, #f85149); }
+
+#tip {
+  position: fixed;
+  z-index: 30;
+  max-width: 380px;
+  padding: 6px 9px;
+  border: 1px solid var(--vscode-editorHoverWidget-border, var(--border));
+  border-radius: 4px;
+  background: var(--vscode-editorHoverWidget-background, var(--vscode-editor-background));
+  color: var(--vscode-editorHoverWidget-foreground, inherit);
+  box-shadow: 0 2px 8px var(--vscode-widget-shadow, rgba(0, 0, 0, 0.3));
+  font-size: 12px;
+  line-height: 1.5;
+  pointer-events: none;
+}
+#tip .s { margin-bottom: 2px; font-weight: 600; }

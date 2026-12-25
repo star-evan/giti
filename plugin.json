@@ -1,0 +1,18 @@
+{
+  "name": "giti",
+  "displayName": "Giti",
+  "version": "1.1.0",
+  "description": "1:1 VS Code Giti Git Graph for Antigravity — branches, remotes, tags, stashes, worktrees, commit details, Split/Unified diff viewer, native file view, and Insight calendar/timeline.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "打开 Giti 查看 Git 提交图",
+    "用 Giti 查看当前仓库的分支和提交记录",
+    "打开 Giti Insight 查看贡献日历和提交时间线"
+  ],
+  "author": {
+    "name": "star-evan",
+    "url": "https://github.com/star-evan"
+  },
+  "homepage": "https://star-evan.github.io/giti/",
+  "repository": "https://github.com/star-evan/giti"
+}
